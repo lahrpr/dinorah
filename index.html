@@ -22,6 +22,11 @@
   .wrap{max-width:480px;margin:0 auto}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  @keyframes pulse{50%{opacity:.55}}
+  .net{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;padding:8px 16px calc(8px);transform:translateY(-110%);transition:transform 200ms ease-out}
+  .net.on{transform:none}
+  .net p{max-width:448px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;padding:10px 16px;border-radius:14px;box-shadow:0 2px 4px rgba(10,20,10,.18),0 10px 24px -8px rgba(10,20,10,.45)}
+  .net a{font-weight:700;text-underline-offset:3px;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,7 +34,10 @@
 <main class="wrap">
   <style>
     .hero{position:relative;isolation:isolate;min-height:720px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 52px;color:#F7F8F2;overflow:hidden}
-    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 0%;z-index:-2}
+    .hero{background:var(--olive-2)}
+    .hero:not(.ready){animation:pulse 1.6s ease-in-out infinite}
+    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 0%;z-index:-2;opacity:0;transition:opacity 250ms ease-out}
+    .hero.ready img{opacity:1}
     .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(20,30,18,0) 38%,rgba(20,30,18,.7) 58%,rgba(20,30,18,.94) 100%)}
     .agency{font-size:16px;font-weight:600;color:#E3EAD9}
     .name{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;font-size:60px;line-height:72px;margin-top:8px}
@@ -38,7 +46,7 @@
     .lines span{background:var(--lime);color:var(--ink);font-size:16px;font-weight:700;padding:5px 12px;border-radius:8px;line-height:1.3}
     .hrs{display:inline-block;margin-top:14px;font-size:17px;font-weight:600;color:#F7F8F2;background:rgba(20,30,18,.55);padding:6px 12px;border-radius:999px}
   </style>
-  <header class="hero">
+  <header class="hero" id="hero">
     <img src="photo-hero.jpg" alt="Dinorah Román">
     <p class="agency">Eagle Insurance Agency</p>
     <h1 class="name">Dinorah<br>Román</h1>
@@ -78,13 +86,18 @@
       .go{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;flex:none}
       .go svg{width:20px;height:20px}
       .help a:hover .t{text-decoration:underline;text-underline-offset:4px}
+      .help .empty{padding:18px 0 6px}
+      .help .empty p{color:var(--mute);font-size:18px;margin-bottom:14px}
+      .empty-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:19px;font-weight:700;text-decoration:none}
       .note{margin-top:10px;font-size:16px;color:var(--mute)}
       .note b{color:var(--paper)}
     </style>
     <section class="sec">
       <h2>¿En qué te ayudo?</h2>
       <p class="lede">Toca una opción y se abre WhatsApp con el mensaje escrito. Te respondo de lunes a viernes, de 8 a.m. a 5 p.m.</p>
-      <ul class="help" id="help"></ul>
+      <ul class="help" id="help">
+        <li class="empty"><p>No pudimos cargar las opciones. Escríbele directo y Dinorah te ayuda.</p><a class="empty-btn" href="https://wa.me/17879557416?text=Hola%20Dinorah.%20Necesito%20ayuda%20con%20un%20seguro.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>
+      </ul>
       <p class="note"><b>Por tu seguridad:</b> no escribas tu seguro social ni datos médicos en el mensaje.</p>
     </section>
 
@@ -92,7 +105,11 @@
       .logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .lg{background:var(--paper);border-radius:14px;height:88px;display:grid;place-items:center;padding:14px}
       .lg.wide{grid-column:1/-1}
-      .lg img{max-width:92%;max-height:48px;object-fit:contain}
+      .lg img{max-width:92%;max-height:48px;object-fit:contain;transition:opacity 200ms ease-out}
+      .lg.wait{position:relative}
+      .lg.wait img{opacity:0}
+      .lg.wait::before{content:"";position:absolute;inset:32px 22%;border-radius:8px;background:#E1E6DA;animation:pulse 1.6s ease-in-out infinite}
+      .sec:has(.logos:empty){display:none}
       .lg.wide img{max-height:40px}
     </style>
     <section class="sec">
@@ -120,7 +137,7 @@
     <section class="sec">
       <h2>Contacto</h2>
       <dl class="details">
-        <div><dt>Teléfono y WhatsApp</dt><dd><a data-tel href="#">787-955-7416</a></dd></div>
+        <div><dt>Teléfono y WhatsApp</dt><dd><a data-tel href="tel:+17879557416">787-955-7416</a></dd></div>
         <div><dt>Horario</dt><dd>Lunes a viernes, 8 a.m. a 5 p.m.</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:droman@eagleinsurancepr.com">droman@eagleinsurancepr.com</a></dd></div>
       </dl>
@@ -141,19 +158,34 @@
   .f-wa{flex:1;max-width:300px;background:var(--lime);color:var(--ink)}
   .f-call{width:auto;padding:0 22px;background:var(--paper);color:var(--ink)}
 </style>
+<div class="net" id="net" role="status" aria-live="polite"><p>Estás sin conexión. Puedes llamar al <a href="tel:+17879557416">787-955-7416</a>.</p></div>
 <nav class="float" aria-label="Contactar">
-  <a class="f-wa" data-wa-main data-ico="wa" href="#">Escríbeme</a>
-  <a class="f-call" data-tel data-ico="call" href="#">Llamar</a>
+  <a class="f-wa" data-wa-main data-ico="wa" href="https://wa.me/17879557416?text=Hola%20Dinorah.%20Necesito%20ayuda%20con%20un%20seguro.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Escríbeme</a>
+  <a class="f-call" data-tel data-ico="call" href="tel:+17879557416">Llamar</a>
 </nav>
 
 <script src="shared.js"></script>
 <script>
 {
-  document.getElementById("help").innerHTML = DR.help.map(h =>
-    `<li><a href="${DR.wa(h.m)}" target="_blank" rel="noopener"><span class="ic">${DR.icons[h.i]}</span><span><span class="t">${h.t}</span><span class="s">${h.s}</span></span><span class="go">${DR.icons.arrow}</span></a></li>`).join("");
-  document.getElementById("med").innerHTML = DR.med.map(l => DR.logo(l,"lg")).join("");
-  document.getElementById("pc").innerHTML = DR.pc.map(l => DR.logo(l,"lg")).join("");
-  DR.wire();
+  const hero = document.getElementById("hero"), hi = hero.querySelector("img");
+  const heroReady = () => hero.classList.add("ready");
+  hi.complete && hi.naturalWidth ? heroReady() : (hi.addEventListener("load", heroReady), hi.addEventListener("error", heroReady));
+
+  if (typeof DR !== "undefined") {
+    document.getElementById("help").innerHTML = DR.help.map(h =>
+      `<li><a href="${DR.wa(h.m)}" target="_blank" rel="noopener"><span class="ic">${DR.icons[h.i]}</span><span><span class="t">${h.t}</span><span class="s">${h.s}</span></span><span class="go">${DR.icons.arrow}</span></a></li>`).join("");
+    document.getElementById("med").innerHTML = DR.med.map(l => DR.logo(l,"lg wait")).join("");
+    document.getElementById("pc").innerHTML = DR.pc.map(l => DR.logo(l,"lg wait")).join("");
+    document.querySelectorAll(".lg.wait img").forEach(img => {
+      const done = () => { img.parentElement.classList.remove("wait"); if (!img.naturalWidth) img.parentElement.remove(); };
+      img.complete ? done() : (img.addEventListener("load", done), img.addEventListener("error", done));
+    });
+    DR.wire();
+  }
+
+  const net = document.getElementById("net");
+  const sync = () => net.classList.toggle("on", !navigator.onLine);
+  addEventListener("online", sync); addEventListener("offline", sync); sync();
 }
 </script>
 </body>
